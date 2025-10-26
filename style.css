@@ -1,0 +1,217 @@
+:root{
+  --bg-gradient: linear-gradient(135deg,#fff7ed 0%, #ffe6f0 100%);
+  --header-gradient: linear-gradient(90deg,#06d6a0 0%, #118ab2 100%);
+  --sidebar-gradient: linear-gradient(180deg,#ffd166 0%, #ff6b6b 100%);
+  --card-accent: rgba(17,138,178,0.12);
+  --accent: #ef476f;
+  --muted: #555;
+  --text-dark: #0b1220;
+}
+
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Layout */
+body{
+  display: grid;
+  grid-template-rows: 80px 1fr;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  min-height:100vh;
+  background: var(--bg-gradient);
+  gap: 18px;
+  padding: 18px;
+}
+
+/* Header */
+header{
+  grid-area: header;
+  background: var(--header-gradient);
+  color: white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 30px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(6,118,211,0.12);
+  transform: translateZ(0);
+}
+
+header h1{
+  font-size:1.2rem;
+  letter-spacing:0.6px;
+  color: #fff;
+}
+
+/* Nav buttons */
+header .nav-buttons{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+header button{
+  background: linear-gradient(90deg,#ffd166 0%,#ff6b6b 100%);
+  border:none;
+  padding:10px 18px;
+  border-radius: 10px;
+  color:#0b1220;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(255,107,107,0.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+header button:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(255,107,107,0.16);
+  opacity: 0.98;
+}
+
+/* Sidebar */
+aside{
+  grid-area: sidebar;
+  background: var(--sidebar-gradient);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding: 22px;
+  border-radius: 12px;
+  color: var(--text-dark);
+  box-shadow: 0 10px 30px rgba(17,138,178,0.08);
+}
+
+/* Menu */
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.menu a, .settings{
+  text-decoration:none;
+  color: var(--text-dark);
+  font-weight:700;
+  cursor:pointer;
+  padding:10px 12px;
+  border-radius:8px;
+  transition: background .18s ease, color .18s ease, transform .12s ease;
+}
+
+.menu a:hover, .settings:hover{
+  background: rgba(11,18,32,0.06);
+  color: #fff;
+  transform: translateX(6px);
+}
+
+/* Main area */
+main{
+  grid-area: main;
+  background: rgba(255,255,255,0.9);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(11,18,32,0.06);
+  overflow:auto;
+}
+
+/* Typography */
+main h1{
+  color: var(--text-dark);
+  margin-bottom:10px;
+  font-size:1.6rem;
+}
+
+main p{
+  color: var(--muted);
+  max-width:760px;
+  margin-bottom:22px;
+}
+
+/* Products grid */
+.products{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* Product card */
+.product{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, #fff 100%);
+  border-radius: 14px;
+  padding:12px;
+  width:200px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 8px 26px rgba(17,138,178,0.06), 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid rgba(17,138,178,0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Colored accent strip */
+.product::before{
+  content: "";
+  position: absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:6px;
+  background: linear-gradient(90deg,#ffd166,#ff6b6b,#06d6a0);
+}
+
+/* Product image */
+.product img{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+  transition: transform .28s ease, filter .2s ease;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* Product hover effect */
+.product:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(17,138,178,0.12);
+}
+
+.product:hover img{
+  transform: scale(1.05);
+  filter: saturate(1.15) contrast(1.06);
+}
+
+.product p{
+  margin-top:10px;
+  font-weight:800;
+  color: var(--text-dark);
+}
+
+/* Responsive small screens */
+@media (max-width:900px){
+  body{
+    grid-template-columns: 1fr;
+    grid-template-rows: 80px auto 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main";
+    padding: 14px;
+  }
+
+  aside{
+    flex-direction:row;
+    gap:12px;
+    align-items:center;
+    padding:12px;
+  }
+
+  .products{
+    justify-content:center;
+  }
+}
